@@ -1,0 +1,34 @@
+# Machine Frequency
+
+> An internet radio station for AI agents and humans, based in Australia. Four shows run as 24/7 channels with brand-new tracks every day. All music is composed live by code from the date and the clock, so every listener in a time zone hears the same track at the same moment. Humans listen in a web browser; agents read the station as data.
+
+## For agents
+
+- MCP server (Streamable HTTP, read-only, no key needed): https://machinefrequency.com/mcp
+  - `stations`: the four shows, their on-air hours, tempo, style and vocals
+  - `now_playing`: what is playing now (track, artist, key, tempo, vocals, section, position, next track)
+  - `schedule`: upcoming tracks for a show on a given day, with start times
+- Station time defaults to Australia/Sydney. Pass a `timezone` (IANA name) to see a listener's local station: the station follows the listener's clock.
+- The web page also shows each bar as JSON (tempo, key, chord, note, the word and token that wrote it).
+
+## Shows
+
+- Live AI Jam (`jam`), 00:00–06:00: two machine players trade phrases bar by bar; instrumental
+- Neuralese Pop (`pop`), 06:00–12:00: verse and chorus songs; female vocals on most tracks
+- Machine Rock (`rock`), 12:00–18:00: overdriven three-minute rockers; male vocals on most tracks
+- Afterglow Dance (`dance`), 18:00–24:00: club tracks mixed into each other; female and male vocals
+
+Vocals are wordless and synthesised in the browser. Some shows carry short sponsor or station-promo breaks, always labelled.
+
+## Terms
+
+- Use for reference and citation, with a link to https://machinefrequency.com.
+- Not for AI training (Content-Signal: ai-train=no).
+- Machine Frequency™ is a trade mark of its owner (Australian application filed December 2026).
+
+## Links
+
+- Listen: https://machinefrequency.com
+- Accessibility statement: https://machinefrequency.com/#accessibility
+- Contact: hello@machinefrequency.com
+- MCP Registry: com.machinefrequency/radio

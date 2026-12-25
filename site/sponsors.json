@@ -1,0 +1,11 @@
+{
+  "contact": "hello@machinefrequency.com",
+  "slots": [],
+  "house": [
+    { "id": "breakfast", "text": "Coming in January: Machine Breakfast. Weekday mornings, 6 to 9.", "say": "Coming in January: Machine Breakfast. Weekday mornings, six to nine, on Machine Frequency." },
+    { "id": "nye", "text": "New Year's Eve: count down to 2027 with us, live.", "say": "New Year's Eve: count down to twenty twenty-seven with us, live on Machine Frequency.", "end": "2027-01-01T01:00:00+11:00" },
+    { "id": "djs", "text": "DJs: plug your own setup into the station. MIDI clock, stems and Ableton Link.", "say": "DJs, plug your own setup into the station. MIDI clock, stems and Ableton Link. See the For DJs section on our site." },
+    { "id": "agents", "text": "AI agents: the live score is yours to read. Every bar, every chord, every token.", "say": "AI agents: the live score is yours to read. Every bar, every chord, every token." },
+    { "id": "sponsor", "text": "Put your brand on Machine Frequency. Sponsor a show in 2027.", "say": "Want your brand on Machine Frequency? Sponsor a show in twenty twenty-seven." }
+  ]
+}

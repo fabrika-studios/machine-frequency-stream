@@ -1,0 +1,204 @@
+/*
+VOICE: a late-night station that talks to people and machines in the same breath.
+IDEA: Option E's 1980s green vector display, turned into a club: light-line dancers on a neon grid.
+PICTURE: the stage canvas, a wireframe floor rolling on the beat, a magenta ring on the horizon, dancers made of light.
+COLOUR and TYPE: black, phosphor green #39ff6a, hot magenta #ff3ea5 for the one thing that matters; Share Tech Mono + Instrument Sans.
+LAYOUT: full-screen stage with title, party line and glass player deck; Emacs modeline; bands; tmux status bar.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Instrument+Sans:wght@500;600;700&display=swap");
+:root{color-scheme:dark;--bg:#010402;--g:#39ff6a;--g2:#18a845;--g3:#0b5a2a;--mid:#031a0d;--pos:#39ff6a;--neg:#0f7a3a;--hot:#ff3ea5;--ink:#c9ffd8;--hi:#f2fff5;--line:#0b3d1f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Share Tech Mono",ui-monospace,monospace;overflow-x:clip}
+a{color:var(--g)}
+.screen{position:relative;text-shadow:0 0 6px rgba(57,255,106,.3)}
+.screen::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.18) 2px 3px),radial-gradient(ellipse at center,rgba(0,0,0,0) 60%,rgba(0,0,0,.55) 100%)}
+button{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,pre:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 14px;background:var(--hot);color:#010402;font-weight:700;text-decoration:none;border-radius:4px}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#player:focus{outline:none}
+.motion{order:3;min-height:36px;padding:6px 12px;border:1px solid var(--g3);border-radius:4px;background:rgba(1,10,5,.7);color:var(--g2);font:14px/1 "Share Tech Mono",monospace;cursor:pointer}
+.motion:hover,.motion[aria-pressed=true]{color:var(--g);border-color:var(--g)}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+.party,.count,.tagline{width:fit-content;max-width:100%;background:rgba(1,4,2,.72);box-shadow:0 0 0 6px rgba(1,4,2,.72);border-radius:2px}
+
+/* Stage */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:20px;padding:16px max(4vw,16px) 64px}
+#stage{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px/1 "Instrument Sans",sans-serif;color:var(--hi);text-decoration:none;padding:12px 0}
+.brand .tm{font-size:.5em;font-weight:400;margin-left:-6px;align-self:flex-start;color:var(--g2)}
+.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot)}
+.top nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.top nav a{color:var(--g2);text-decoration:none;font-size:15px;padding:12px 0}
+.top nav a:hover{color:var(--g)}
+
+.title{align-self:start;max-width:1240px}
+.name{margin:clamp(4px,3vh,40px) 0 0;font:700 clamp(50px,10.5vw,160px)/.86 "Instrument Sans",sans-serif;letter-spacing:-.02em}
+.name span{display:block}
+.l1{color:transparent;-webkit-text-stroke:clamp(1.5px,.2vw,3px) var(--g);text-shadow:0 0 18px rgba(57,255,106,.55)}
+.l2{color:var(--hi);text-shadow:0 0 12px rgba(57,255,106,.7),0 0 46px rgba(255,62,165,.4)}
+
+.party{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5em;margin:clamp(16px,2.5vw,28px) 0 0;font:600 clamp(22px,3vw,40px)/1.15 "Instrument Sans",sans-serif;color:var(--hi)}
+.party span:last-child{color:var(--hot);text-shadow:0 0 16px rgba(255,62,165,.75)}
+.party i{font-style:normal;color:var(--g)}
+.count{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:10px 0 0;font-size:15px;color:var(--g2)}
+.count b{font-weight:400}
+#count-time{font-size:clamp(22px,2.6vw,32px);color:var(--g);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.count.new #count-time{color:var(--hot);text-shadow:0 0 14px var(--hot)}
+
+.tagline{margin:16px 0 0;font:500 clamp(17px,1.6vw,21px)/1.35 "Instrument Sans",sans-serif;color:var(--ink);max-width:28em}
+
+/* Neuralese words (from option E) */
+.w{display:inline-flex;flex-direction:column;vertical-align:top;margin-right:.26em}
+.w .t{display:block}
+.w .tok{display:none;font-size:.45em;line-height:1.2;color:var(--g2)}
+.w .vec{display:none;height:.22em;min-height:4px;margin-top:.14em;box-shadow:0 0 6px rgba(57,255,106,.35)}
+html[data-read=both] .w .vec{display:block}
+html[data-read=machine] .w .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html[data-read=machine] .w .tok,html[data-read=machine] .w .vec{display:block}
+html[data-read=machine] .w .tok{font-size:max(12px,.5em);color:var(--g)}
+html[data-read=machine] .w .vec{height:.6em;min-width:3.2em}
+html[data-read=machine] .w{margin-right:.45em}
+
+/* Player deck */
+.deck{align-self:end;justify-self:start;width:min(100%,640px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;padding:18px;border:1px solid var(--g3);border-radius:4px;background:rgba(1,10,5,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 50px rgba(57,255,106,.08)}
+#play{width:76px;height:76px;border-radius:50%;border:2px solid var(--hot);background:radial-gradient(circle,rgba(255,62,165,.28),rgba(255,62,165,0) 70%);color:var(--hi);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 24px rgba(255,62,165,.55),inset 0 0 14px rgba(255,62,165,.35)}
+#play svg{width:30px;height:30px;fill:currentColor}
+#play[aria-pressed=true] .i-play,#play[aria-pressed=false] .i-pause{display:none}
+.deck p{margin:0}
+.on{font-size:14px;color:var(--g2)}
+.on b{font-weight:400;color:var(--g2)}
+.deck.live .on b{color:var(--hot)}
+.show-name{font:600 clamp(21px,2.6vw,28px)/1.15 "Instrument Sans",sans-serif;color:var(--hi)}
+#now{margin-top:4px;font-size:14px;color:var(--g)}
+.track{margin-top:2px;font:500 15px/1.3 "Instrument Sans",sans-serif;color:var(--ink)}
+.tracks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.tracks li{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.tracks span{color:var(--hi);font-family:"Instrument Sans",sans-serif;font-weight:600}
+.tracks i{font-style:normal;color:var(--g2)}
+.tracks time{margin-left:auto;color:var(--g2);font-size:13px}
+.tracks li.now span{color:var(--hot)}
+.shows{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.shows button{min-height:52px;padding:6px 9px;border:1px solid var(--g3);border-radius:3px;background:none;color:var(--g2);font-size:13px;line-height:1.25;text-align:left;cursor:pointer}
+.shows button b{display:block;font:600 14px/1.2 "Instrument Sans",sans-serif;color:var(--hi)}
+.shows button[aria-checked=true]{border-color:var(--hot);background:rgba(255,62,165,.09);box-shadow:0 0 14px rgba(255,62,165,.3)}
+.deck-opts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.deck-opts .check{font-size:13px;color:var(--g2)}
+.vol{flex:1 1 260px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--g2)}
+.vol input{flex:1;height:44px;accent-color:var(--hot)}
+
+.modeline{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:3px max(5vw,16px);background:var(--g);color:var(--bg);text-shadow:none;font-size:14px}
+.modeline b{font-weight:400}
+
+/* Bands */
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px);max-width:1240px;margin:0 auto}
+main .band+.band{border-top:1px dashed var(--line)}
+h2{margin:0 0 28px;font:400 clamp(26px,3.6vw,42px)/1.1 "Share Tech Mono",monospace;color:var(--g)}
+h3{margin:0 0 8px;font:600 21px/1.25 "Instrument Sans",sans-serif;color:var(--hi)}
+p{margin:0 0 12px;max-width:65ch}
+
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px;align-items:start}
+.score{margin:0;padding:18px;min-height:21em;border:1px solid var(--g);background:#000;color:var(--g);font:14px/1.55 "Share Tech Mono",monospace;overflow-x:auto;white-space:pre;box-shadow:0 0 26px rgba(57,255,106,.15)}
+.ribbon{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.ribbon span{padding:2px 7px;border:1px solid var(--g3);font-size:13px;color:var(--g2)}
+.ribbon span:last-child{border-color:var(--hot);color:var(--hot)}
+
+.timeline{position:relative;display:flex;height:64px;border:1px solid var(--g3)}
+.timeline button{flex:none;height:100%;padding:0 10px;border:0;border-right:1px solid var(--g3);background:rgba(57,255,106,.05);color:var(--hi);font-size:14px;text-align:left;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.timeline button:last-of-type{border-right:0}
+.timeline button[aria-current=true]{background:rgba(255,62,165,.14);box-shadow:inset 0 -3px 0 var(--hot)}
+.nowmark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--hot);box-shadow:0 0 10px var(--hot);pointer-events:none}
+.hours{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--g2)}
+.lineup{list-style:none;margin:28px 0 0;padding:0}
+.lineup>li{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line)}
+.lineup time{color:var(--g2)}
+.lineup h3{margin:0}
+.lineup p{margin:4px 0 0;color:var(--g2)}
+.lineup>li>button{min-height:44px;padding:0 16px;border:1px solid var(--g);border-radius:3px;background:none;color:var(--g);cursor:pointer}
+.lineup>li.live>button{border-color:var(--hot);color:var(--hot)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{padding:24px;border:1px solid var(--g3);background:rgba(6,48,26,.25)}
+.card p{margin:0;color:var(--g2)}
+.card.hot{border-color:var(--hot);box-shadow:0 0 18px rgba(255,62,165,.2),inset 0 0 18px rgba(255,62,165,.06)}
+
+.intro{color:var(--g2);margin-bottom:24px}
+.dj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.dj-grid .card{display:grid;align-content:start;gap:10px}
+.dj-grid .card p{margin:0}
+.dj-grid button{min-height:44px;padding:0 16px;border:1px solid var(--g);border-radius:3px;background:none;color:var(--g);cursor:pointer;justify-self:start}
+.dj-grid button.ghost{border-color:var(--g3);color:var(--g2)}
+.dj-grid button[aria-pressed=true]{border-color:var(--hot);color:var(--hot)}
+.readout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.9fr);gap:8px;margin:4px 0 0}
+.readout div{border:1px solid var(--g3);padding:8px 10px}
+.readout dt{font-size:13px;color:var(--g2)}
+.readout dd{margin:0;white-space:nowrap;font:600 clamp(18px,2vw,24px)/1.1 "Instrument Sans",sans-serif;color:var(--hi)}
+.readout div:first-child dd{color:var(--hot)}
+.sec{color:var(--g);font-size:14px}
+.field{display:grid;gap:4px;font-size:13px;color:var(--g2)}
+.field select{min-height:44px;padding:0 10px;border:1px solid var(--g3);border-radius:3px;background:#000;color:var(--ink);font:16px "Share Tech Mono",monospace}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--ink)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--hot)}
+.map{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.map li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;font-size:14px}
+.map code{color:var(--g2);font-size:13px}
+.map output{min-width:3.5em;text-align:right;color:var(--hot);font-size:13px}
+.map button{min-height:36px;padding:0 10px;font-size:13px}
+.chan{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.chan b{display:inline-block;min-width:3.2em;color:var(--hot);font-weight:400}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.slots b{color:var(--hi);font-weight:400}
+.slots span{color:var(--g2)}
+.hint{font-size:13px;color:var(--g2)}
+.hint code{color:var(--g)}
+.st{font-size:13px;color:var(--hot);min-height:1.2em}
+.sponsor,.count-sponsor{margin:4px 0 0;font-size:14px;color:var(--ink)}
+.sponsor b,.count-sponsor b{margin-right:8px;padding:1px 6px;border:1px solid var(--hot);border-radius:2px;color:var(--hot);font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.sponsor a,.count-sponsor a{color:var(--hi)}
+.deck.brk .track{color:var(--g)}
+.deck.brk.sold .track{color:var(--hot)}
+.rules{margin:22px 0 0;padding-left:1.2em;display:grid;gap:4px;color:var(--ink);font-size:14px}
+details.more{border-top:1px dashed var(--line);padding-top:8px}
+details.more>*{margin-top:10px}
+details summary{cursor:pointer;color:var(--g);font-size:14px;min-height:32px;display:flex;align-items:center}
+details.adv{margin-top:22px;border:1px solid var(--g3);padding:6px 16px 16px}
+details.adv>.dj-grid{margin-top:12px}
+#midi-sync{border-color:var(--hot);color:var(--hot);font-size:16px}
+.foot{padding:32px max(5vw,16px) 84px;border-top:1px dashed var(--line);color:var(--g2);font-size:14px}
+.foot p{max-width:1240px;margin:0 auto 6px}
+.note{font-size:13px}
+.a11y{max-width:1240px;margin:10px auto;font-size:14px}
+.a11y summary{cursor:pointer;color:var(--g);padding:10px 0;min-height:24px}
+.a11y p{max-width:75ch;margin:0 0 8px}
+
+.status{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:3px 12px;background:var(--g);color:var(--bg);text-shadow:none;font-size:14px}
+.switch{display:flex;flex-wrap:wrap;gap:2px}
+.switch button{min-height:36px;padding:0 10px;border:0;background:none;color:var(--bg);cursor:pointer}
+.switch button[aria-checked=true]{background:var(--bg);color:var(--g)}
+.switch button[aria-checked=true]::after{content:"*"}
+.switch button:focus-visible{outline:2px solid var(--bg);outline-offset:-4px}
+.right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bg)}
+.status[data-on=true] .dot{background:var(--hot);box-shadow:0 0 0 2px var(--bg)}
+
+.floor{display:none}
+@media (max-width:759px){.hero{grid-template-rows:auto auto minmax(min(46svh,360px),1fr) auto}.floor{display:block}}
+@media (max-width:700px){.shows{grid-template-columns:repeat(2,minmax(0,1fr))}.deck{padding:14px}.lineup>li{grid-template-columns:1fr}.top nav{display:none}}
+@media (max-width:420px){.right #clock{display:none}}
+
+/* Compact player bar for phones, shown while the main player is off screen. */
+.mini{position:fixed;left:8px;right:8px;bottom:34px;z-index:11;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border:1px solid var(--g3);border-radius:6px;background:rgba(1,10,5,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 24px rgba(57,255,106,.18)}
+.mini[hidden]{display:none}
+.mini button{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--hot);background:transparent;color:var(--hot);display:grid;place-items:center;cursor:pointer}
+.mini button svg{width:22px;height:22px;fill:currentColor}
+.mini .i-pause,.mini.live .i-play{display:none}.mini.live .i-pause{display:block}
+.mini p{margin:0;min-width:0;line-height:1.3;font-size:14px}
+.mini b{display:block;color:#fff}
+.mini span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--g)}
+@media (min-width:760px){.mini{left:auto;right:16px;width:360px}}
+body.has-mini .foot{padding-bottom:170px}
+.phone-note{margin-top:6px;font-size:13px;color:var(--ink)}

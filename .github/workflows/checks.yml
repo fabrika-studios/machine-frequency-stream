@@ -1,0 +1,46 @@
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Script syntax
+        run: node --check site/station.js && node --check site/app.js && node --check tools/stream/render.mjs && bash -n tools/stream/encode.sh
+
+      - name: JSON files parse (a broken sponsors, live or stream file would break the player)
+        run: |
+          for f in site/*.json; do python3 -m json.tool "$f" > /dev/null && echo "ok $f"; done
+
+      - name: Only website files in site/
+        run: |
+          bad=$(find site -type f ! -name '*.html' ! -name '*.css' ! -name '*.js' ! -name '*.json' ! -name '*.txt' ! -name '*.xml' ! -name '*.svg' ! -name '*.png' ! -name '*.ico' ! -name '*.webmanifest' ! -name '_headers' ! -name '_redirects' ! -path 'site/.well-known/mcp-registry-auth')
+          if [ -n "$bad" ]; then echo "Unexpected files in site/:"; echo "$bad"; exit 1; fi
+
+      - name: Install checkers
+        run: |
+          npm i --no-save --no-audit --no-fund html-validate playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+
+      - name: HTML validation
+        run: npx html-validate --config .htmlvalidate.json site/*.html
+
+      - name: Accessibility (axe, WCAG 2.2 AA, phone and desktop)
+        run: |
+          (cd site && python3 -m http.server 8765 --bind 127.0.0.1 &)
+          sleep 2
+          cp tools/a11y/check.mjs ./a11y-check.mjs
+          node a11y-check.mjs http://127.0.0.1:8765/

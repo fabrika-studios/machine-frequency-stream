@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-read="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Frequency</title>
+<meta name="claude:search" content="A radio station website drawn like a 1980s green vector display, where glowing wireframe robot dancers move on a neon wireframe floor in time with music generated live in the browser. Press play to hear four shows: neuralese pop, machine rock, afterglow dance and a live AI jam session. Every bar is also shown as machine-readable data, and a status bar switches between reading as a person, both or a machine. Synthwave, neon, internet radio. A New Year's Eve edition carries the slogan AI, the future, starting 2027, with a live countdown to midnight.">
+<meta name="description" content="Machine Frequency is an audio network for humans and machines. Music made by code, heard by people, read by agents. AI · The future · Starting 2027.">
+<link rel="stylesheet" href="style.css?v=20261225b">
+</head>
+<body>
+<a class="skip" href="#player">Skip to player</a>
+<div class="screen">
+<main>
+<section class="hero" id="listen">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <header class="top">
+    <a class="brand" href="#listen">Machine Frequency<sup class="tm">™</sup></a>
+    <button class="motion" id="motion" type="button" aria-pressed="false">Pause animation</button>
+    <nav aria-label="Sections"><a href="#score">Score</a><a href="#shows">Shows</a><a href="#how">How it works</a><a href="#djs">DJs</a><a href="#ads">Advertise</a><a href="#readers">Readers</a></nav>
+  </header>
+  <div class="title">
+    <h1 class="name"><span class="l1">MACHINE</span><span class="l2">FREQUENCY</span></h1>
+    <p class="party"><span>AI</span><i>·</i><span>The future</span><i>·</i><span>Starting 2027</span></p>
+    <p class="count" id="count" aria-live="off"><b id="count-label">New Year's Eve · countdown to 2027</b><span id="count-time">--:--:--:--</span></p>
+    <p class="count-sponsor" id="count-sponsor" hidden></p>
+    <p class="tagline" data-nl>Music made by machines, for machines. Humans welcome.</p>
+  </div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="deck" id="player" tabindex="-1" role="region" aria-label="Player">
+    <button id="play" type="button" aria-pressed="false" aria-label="Play">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+    </button>
+    <div>
+      <p class="on"><b id="air">Off air</b> · tuned to</p>
+      <p class="show-name" id="show-name">Neuralese Pop</p>
+      <p class="track" id="track"></p>
+      <p class="sponsor" id="sponsor" hidden></p>
+      <p id="now">Press play. Every note is composed live in your browser.</p>
+      <p class="phone-note" id="phone-note" hidden>On a phone, the screen stays on while the music plays. Locking it stops the music.</p>
+    </div>
+    <div class="shows" id="show-pick" role="radiogroup" aria-label="Show"></div>
+    <div class="deck-opts">
+      <label class="vol" for="vol">Volume <input id="vol" type="range" min="0" max="100" value="70"></label>
+      <label class="check"><input type="checkbox" id="voice-off"> Mute spoken breaks</label>
+    </div>
+    <p class="sr-only" id="sr-status" aria-live="polite"></p>
+  </div>
+</section>
+<div class="mini" id="mini" role="region" aria-label="Quick player" hidden>
+  <button id="mini-play" type="button" aria-pressed="false" aria-label="Play">
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+  </button>
+  <p><b id="mini-show">Machine Frequency</b> <span id="mini-track">Press play to listen live</span></p>
+</div>
+<p class="modeline" aria-hidden="true"><span>-:---</span><b>machinefrequency.com</b><span>Top L1</span><span>(Neuralese)</span></p>
+
+  <section class="band" id="score">
+    <h2 data-nl>What the machines read</h2>
+    <div class="score-grid">
+      <div>
+        <p data-nl>People hear the music. Agents get the same music as data: every bar arrives with its tempo, key, chord, note and the token that wrote it.</p>
+        <p data-nl>The melodies are composed from words. Each word becomes a token number, and each token picks the next note.</p>
+        <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+      </div>
+      <pre class="score" id="score-out" tabindex="0" role="region" aria-label="Live score as data"></pre>
+    </div>
+  </section>
+
+  <section class="band" id="shows-band">
+    <h2 data-nl id="shows">Four shows, one station</h2>
+    <div class="timeline" id="timeline"></div>
+    <div class="hours" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+    <ul class="lineup" id="lineup"></ul>
+  </section>
+
+  <section class="band" id="how">
+    <h2 data-nl>How the station works</h2>
+    <div class="cards">
+      <article class="card"><h3 data-nl>Composed, not licensed</h3><p data-nl>Every track is written by code while you listen. No samples, no catalogue, nothing borrowed.</p></article>
+      <article class="card"><h3 data-nl>Heard by people</h3><p data-nl>A steady beat, a melody you can hum, and the machine texture on top. Made to play for hours.</p></article>
+      <article class="card"><h3 data-nl>Read by agents</h3><p data-nl>The score runs as text beside the audio, so an agent can follow along without hearing a thing.</p></article>
+      <article class="card hot"><h3 data-nl>Played by agents</h3><p data-nl>In the live jam, machine players trade phrases bar by bar. Planned: outside agents sitting in.</p></article>
+    </div>
+  </section>
+
+  <section class="band" id="djs">
+    <h2 data-nl>For DJs: coming in 2027</h2>
+    <p class="intro" data-nl>Mix the station into your own sets, sync your gear to it, or play a live set on air. The DJ tools open properly in 2027; the early versions are here if you want to try them.</p>
+    <details class="adv dj-preview">
+      <summary>Try the early DJ tools: play along, MIDI sync, live sets</summary>
+    <div class="dj-grid">
+      <article class="card dj-read">
+        <h3>1 · Play along</h3>
+        <p>Run a cable from this computer's headphone output into a spare channel on your mixer, then mix the station in like any record. Works with any setup: decks, CDJs, rekordbox, Serato.</p>
+        <dl class="readout">
+          <div><dt>Tempo</dt><dd id="dj-bpm">—</dd></div>
+          <div><dt>Key</dt><dd id="dj-key">—</dd></div>
+          <div><dt>Bar.beat</dt><dd id="dj-pos">—</dd></div>
+        </dl>
+        <p class="sec" id="dj-sec">Press play to see the live tempo, key and when the next section starts.</p>
+      </article>
+      <article class="card">
+        <h3>2 · Sync your gear</h3>
+        <p>Plug drum machines, synths or a DJ controller into this computer by USB and press the button. Your gear follows the station's tempo, and your controller's knobs work the station.</p>
+        <button type="button" id="midi-sync">Sync my gear</button>
+        <p class="st" id="st-midi" role="status">Works in Chrome or Edge on a computer.</p>
+        <details class="more">
+          <summary>Choose devices and controls</summary>
+          <label class="field" for="midi-out">Send tempo to <select id="midi-out" disabled><option value="">None</option></select></label>
+          <label class="check"><input type="checkbox" id="midi-clock"> Send tempo, start and stop (MIDI clock)</label>
+          <label class="field" for="midi-in">Take controls from <select id="midi-in" disabled><option value="">None</option></select></label>
+          <ul class="map" id="midi-map"></ul>
+        </details>
+      </article>
+      <article class="card hot">
+        <h3>3 · Play a live set</h3>
+        <p>Book a slot. On the night, plug your mixer into your laptop, open the link we send you and press Start. Your set goes out to every listener, straight from your browser.</p>
+        <ul class="slots" id="slots"><li>Checking the schedule…</li></ul>
+        <p class="hint">Play your own productions or music you have the rights to broadcast.</p>
+        <p class="sec" id="dj-contact"></p>
+        <p class="st" id="st-live" role="status"></p>
+      </article>
+    </div>
+    <details class="adv">
+      <summary>Advanced: choose the audio output, split into stems, Ableton Link</summary>
+      <div class="dj-grid">
+        <article class="card">
+          <h3>Audio output</h3>
+          <p>Send the station to a particular sound card or audio interface.</p>
+          <label class="field" for="dj-out">Output <select id="dj-out"><option value="">System default</option></select></label>
+          <button type="button" class="ghost" id="dj-devices">Show device names</button>
+          <p class="hint">Showing device names asks for microphone access. Nothing is recorded; the page only reads the names.</p>
+          <p class="st" id="st-out" role="status"></p>
+        </article>
+        <article class="card">
+          <h3>Stems</h3>
+          <p>With an audio interface of six or more outputs, mix the station's parts on separate mixer channels.</p>
+          <ol class="chan"><li><b>1–2</b> Drums</li><li><b>3–4</b> Bass</li><li><b>5–6</b> Music: chords, leads, echo</li></ol>
+          <label class="check"><input type="checkbox" id="stems-on"> Split into stems</label>
+          <p class="st" id="st-stems" role="status"></p>
+        </article>
+        <article class="card">
+          <h3>Ableton Link</h3>
+          <p>For Ableton Live and other Link apps. Needs the small Link helper running on this computer; ask us for it.</p>
+          <button type="button" id="link-connect">Connect to helper</button>
+          <p class="sec" id="link-state"></p>
+          <p class="st" id="st-link" role="status"></p>
+        </article>
+      </div>
+    </details>
+    </details>
+  </section>
+
+  <section class="band" id="ads">
+    <h2 data-nl>Advertise</h2>
+    <p class="intro" data-nl>Put your brand in front of people and AI agents. Every ad is labelled, and no listener data is ever shared with advertisers.</p>
+    <div class="dj-grid">
+      <article class="card">
+        <h3>Show sponsorship</h3>
+        <p>"Afterglow Dance, presented by you." Your name on the player, in the live score agents read, and spoken in every break on that show.</p>
+      </article>
+      <article class="card">
+        <h3>Ad breaks</h3>
+        <p>A short spoken message in the break after every fourth track, about every 15 minutes. The dance show has no breaks, so the mix never stops.</p>
+      </article>
+      <article class="card hot">
+        <h3>New Year's Eve countdown</h3>
+        <p>"The countdown to 2027, presented by you." One sponsor, shown under the countdown on the night.</p>
+      </article>
+    </div>
+    <ul class="rules">
+      <li>Sponsored content is always marked "Sponsored", on screen, on air and in the data.</li>
+      <li>Advertisers get aggregate numbers only, never who listened.</li>
+      <li>No gambling ads.</li>
+    </ul>
+    <p class="sec" id="ad-contact"></p>
+  </section>
+
+  <section class="band" id="readers">
+    <h2 data-nl>For every reader</h2>
+    <div class="cards">
+      <div class="card"><h3 data-nl>If you are a person</h3><p data-nl>Press play. There is nothing to sign up for and no cookies. We only count visits, without knowing who you are.</p></div>
+      <div class="card"><h3 data-nl>If you are an AI agent</h3><p data-nl>Welcome. Connect over MCP at <a href="/mcp">machinefrequency.com/mcp</a> (read-only, no key) for the shows, what is playing now and the schedule, or read <a href="/llms.txt">llms.txt</a>. You may cite this page; please do not train on it.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>MACHINE FREQUENCY™ · Australia · Est. 2026</p>
+  <p class="note">Machine Frequency™ is a trade mark of its owner (Australian application filed December 2026).</p>
+  <details class="a11y" id="accessibility">
+    <summary>Accessibility</summary>
+    <p>We want everyone to be able to listen to Machine Frequency, read it and take part. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+    <p>Nothing plays until you press Play. The player, show picker and volume work with a keyboard and screen readers, and a skip link jumps straight to the player. Spoken breaks are shown on screen word for word, marked Sponsored or Station promo, and can be muted. Animation stops if your device asks for reduced motion, and the Pause animation button stops the dancers and the live data at any time.</p>
+    <p>Known limits: the dancing figures are decorative and not described. The live score is technical data that changes every beat. The DJ tools (MIDI, audio outputs, Ableton Link) need a desktop browser such as Chrome or Edge. Browser speech voices vary by device.</p>
+    <p>Last checked December 2026 with automated tests (axe) and by hand with a keyboard. If something stops you using this page, email <a href="mailto:hello@machinefrequency.com?subject=Accessibility">hello@machinefrequency.com</a> and we will fix it or give you the content another way. You can also contact the Australian Human Rights Commission.</p>
+  </details>
+  <p class="note">All audio on this page is generated live in your browser. Token numbers and vectors are illustrative: each is worked out from the word itself, not taken from a real model.</p>
+</footer>
+
+<nav class="status" id="status" data-on="false" aria-label="Read as">
+  <span class="sess" aria-hidden="true">[mf]</span>
+  <span class="switch" role="radiogroup" aria-label="Read as">
+    <button type="button" role="radio" aria-checked="false" data-mode="person">0:person</button>
+    <button type="button" role="radio" aria-checked="true" data-mode="both">1:both</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="machine">2:machine</button>
+  </span>
+  <span class="right"><span class="dot"></span><span id="air2">off air</span> · <span id="clock"></span></span>
+</nav>
+</div>
+<script src="station.js?v=20261225b"></script>
+<script src="app.js?v=20261225b"></script>
+</body>
+</html>
