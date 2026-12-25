@@ -1,7 +1,7 @@
 name: Stream recording
 
 # Records a show's station day (Sydney time) with the page's own music code and encodes it
-# as 13,500 HLS segments of 6.4 s, recorded as two halves at once (the runner has 2 cores).
+# as 13,500 HLS segments of 6.4 s (about 55 minutes a day).
 # Nightly it records the day after tomorrow, so one failed night never leaves a gap.
 # Segments go to Cloudflare R2 when the R2 secrets are set; otherwise it only reports.
 on:
@@ -55,17 +55,12 @@ jobs:
           [[ "$DAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "day must be YYYY-MM-DD"; exit 1; }
           [[ "$SHOW" =~ ^[a-z]+$ && "$UPTO" =~ ^[0-9]+$ ]] || { echo "bad show or seconds"; exit 1; }
           echo "DAY=$DAY" >> "$GITHUB_ENV"
-          half=$(( UPTO / 64 * 32 )) # a multiple of 32 s, so a whole number of 6.4 s segments
           start=$(date +%s)
-          if [ "$half" -gt 0 ]; then
-            (MF_CHROME=chrome node tools/stream/render.mjs "$SHOW" "$DAY" 0 "$half" 2> a.log | tools/stream/encode.sh "$SHOW" "$DAY" out 0) &
-            (MF_CHROME=chrome node tools/stream/render.mjs "$SHOW" "$DAY" "$half" "$UPTO" 2> b.log | tools/stream/encode.sh "$SHOW" "$DAY" out "$half") &
-            wait -n; wait -n
-          else
-            MF_CHROME=chrome node tools/stream/render.mjs "$SHOW" "$DAY" 0 "$UPTO" 2> a.log | tools/stream/encode.sh "$SHOW" "$DAY" out 0
-          fi
-          tail -2 a.log; [ -f b.log ] && tail -2 b.log
-          if grep -q "page error" a.log b.log 2>/dev/null; then echo "The page reported an error while recording"; exit 1; fi
+          # One recorder and one encoder for the whole day: a second encoder starting mid-day puts
+          # an extra one-frame segment at the join and shifts every later segment by one.
+          MF_CHROME=chrome node tools/stream/render.mjs "$SHOW" "$DAY" 0 "$UPTO" 2> a.log | tools/stream/encode.sh "$SHOW" "$DAY" out 0
+          tail -2 a.log
+          if grep -q "page error" a.log; then echo "The page reported an error while recording"; exit 1; fi
           echo "Recorded $UPTO s of $SHOW for $DAY in $(( $(date +%s) - start )) s"
           n=$(ls out/$SHOW/$DAY/*.ts | wc -l); want=$(( (UPTO * 10 + 63) / 64 ))
           echo "segments: $n (want $want)"; [ "$n" -ge "$want" ]
