@@ -499,8 +499,12 @@
   // A locked iPhone keeps playing only real audio, so shows listed in stream.json play there
   // as a recorded stream (/stream/<show>.m3u8, Sydney time) through an <audio> element. The
   // page's own engine keeps running, silent, for the dancers and the score, on the stream's clock.
-  let STREAMS = [], streamEl = null, streaming = false, lastMeta = "";
-  const canStream = () => IOS && STREAMS.includes(cur.id);
+  // If the stream can't play (unreachable, an error or rate limit, missing segments, a stall, no
+  // HLS), the page's own sound simply carries on, with no message, and the stream is tried again
+  // a few minutes later. Only the stream keeps playing on a locked screen.
+  let STREAMS = [], streamEl = null, streaming = false, streamLive = false, lastMeta = "", retryAt = 0, lastPos = -1, stuckSince = 0;
+  const HLS = (() => { try { return !!document.createElement("audio").canPlayType("application/vnd.apple.mpegurl"); } catch (e) { return false; } })();
+  const canStream = () => IOS && HLS && STREAMS.includes(cur.id) && Date.now() >= retryAt;
   fetch("stream.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).then((d) => {
     STREAMS = Array.isArray(d.shows) ? d.shows.filter((id) => SHOWS.some((x) => x.id === id)) : [];
     const n = $("phone-note");
@@ -511,30 +515,54 @@
       streamEl = document.createElement("audio");
       streamEl.setAttribute("playsinline", ""); streamEl.preload = "none";
       streamEl.addEventListener("timeupdate", streamTick);
+      streamEl.addEventListener("playing", streamPlaying);
       streamEl.addEventListener("error", streamFailed);
       document.body.appendChild(streamEl);
     }
     const url = new URL(`stream/${cur.id}.m3u8`, location.href).href;
     if (streamEl.src !== url) streamEl.src = url;
-    streaming = true; clockSyd = true; if (!clockLag) clockLag = 16; // until measured: about 2.5 segments
+    // The page's own sound keeps playing, on the stream's clock, until the stream really plays.
+    streaming = true; streamLive = false; clockSyd = true; if (!clockLag) clockLag = 16; // until measured: about 2.5 segments
+    lastPos = -1; stuckSince = Date.now();
     streamEl.play().catch(streamFailed);
   }
-  function stopStream() {
+  function streamPlaying() { // the stream is sounding: fade the page's own sound out under it
+    if (!streaming || streamLive) return;
+    streamLive = true; streamTick();
+    if (outGain && ctx) { outGain.gain.cancelScheduledValues(ctx.currentTime); outGain.gain.setTargetAtTime(0, ctx.currentTime, 0.4); }
+    holdScreen(false);
+  }
+  function stopStream(keepClock) {
     if (streamEl) streamEl.pause();
-    streaming = false; clockSyd = false; clockLag = 0; lastMeta = "";
-    if (outGain) outGain.gain.value = 1;
+    streaming = false; streamLive = false; lastMeta = "";
+    if (!keepClock) { clockSyd = false; clockLag = 0; }
+    if (outGain && ctx) { outGain.gain.cancelScheduledValues(ctx.currentTime); outGain.gain.setTargetAtTime(1, ctx.currentTime, 0.15); }
   }
-  function streamFailed() { // no stream (not recorded yet, offline): fall back to the page's own sound
+  // Fall back quietly: the page's own sound comes back up on the same clock (no jump), and the
+  // stream is tried again in 5 minutes.
+  function streamFailed() {
     if (!streaming) return;
-    stopStream();
-    if (playing && ctx) { restart(); holdScreen(true); }
+    stopStream(true);
+    retryAt = Date.now() + 5 * 60e3;
+    if (playing && ctx) holdScreen(true);
   }
+  // Watchdog: a stream that stops moving for 10 s (segments missing, rate-limited, a stalled load)
+  // counts as failed. And while the page plays its own sound, try the stream again when it's time.
+  setInterval(() => {
+    if (!playing || dj.live) return;
+    if (streaming) {
+      const pos = streamEl.currentTime;
+      if (pos !== lastPos) { lastPos = pos; stuckSince = Date.now(); }
+      else if (Date.now() - stuckSince > 10e3 && document.visibilityState === "visible") streamFailed();
+    } else if (canStream() && document.visibilityState === "visible") startStream();
+  }, 2000);
   function streamTick() {
     if (!streaming) return;
+    if (!streamLive) return;
     const sd = streamEl.getStartDate ? streamEl.getStartDate().getTime() : NaN; // Safari: wall clock of the stream's start
     if (sd > 0) {
       const lag = (Date.now() - (sd + streamEl.currentTime * 1000)) / 1000;
-      if (Math.abs(lag - clockLag) > 0.25) { clockLag = lag; if (playing && ctx && ctx.state === "running" && !dj.live) restart(); }
+      if (lag > 0 && lag < 120 && Math.abs(lag - clockLag) > 0.25) { clockLag = lag; if (playing && ctx && ctx.state === "running" && !dj.live) restart(); }
     }
     // The lock screen names the track at the stream's position (the page's engine sleeps when locked).
     const h = locate(cur.id), tr = trackAt(h.c, h.ti);
@@ -569,11 +597,11 @@
       const useStream = canStream() && !dj.live;
       if (useStream) startStream(); else iosPlayback(); // inside the tap, before any await
       if (!ctx) initAudio();
-      outGain.gain.value = useStream ? 0 : 1;
+      outGain.gain.cancelScheduledValues(0); outGain.gain.value = 1; // muted only once the stream sounds
       await ctx.resume();
       master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(0.8, ctx.currentTime);
       playing = true; if (dj.live) startLive(); else restart(); setUi();
-      if (!useStream) holdScreen(true);
+      if (!streamLive) holdScreen(true);
     } catch (e) { $("now").textContent = "This browser would not start audio. Try another browser."; }
   }
   function stop() {
@@ -590,8 +618,10 @@
     cur = SHOWS.find((s) => s.id === id) || cur;
     if (!auto) follow = cur.id === onAirNow().id;
     if (playing && !dj.live) {
-      if (streaming && !canStream()) { stopStream(); holdScreen(true); }
-      else if (canStream()) { startStream(); outGain.gain.value = 0; holdScreen(false); }
+      const has = IOS && HLS && STREAMS.includes(cur.id);
+      if (streaming && !has) { stopStream(); holdScreen(true); }
+      else if (!has && clockSyd) { clockSyd = false; clockLag = 0; } // a show without a stream: back to local time
+      else if (has) { retryAt = 0; startStream(); } // picked by hand: try the stream now
       restart();
     }
     setUi();
