@@ -48,6 +48,7 @@ export function problems(p) {
   if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(p.key || "")) out.push("key must be lower-case letters, digits and dashes");
   if (!SERVICE[p.platform]) out.push("platform must be x or tiktok");
   if (p.approved !== "yes") out.push("not approved by the owner (approved: yes)");
+  if (p.manual) out.push(`scheduled by hand (${p.manual}): never queued in Buffer, or it would go out twice`);
   if (!/(Z|[+-]\d\d:\d\d)$/.test(p.due || "") || Number.isNaN(Date.parse(p.due))) out.push("due needs a time with its offset, e.g. 2026-12-29T19:00:00+11:00");
   if (!p.text || !p.text.trim()) out.push("text is empty");
   if (p.platform === "tiktok" && !p.video) out.push("a TikTok post needs a video");

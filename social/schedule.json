@@ -12,7 +12,8 @@
       "text": "Meet Machine Frequency: a 24/7 radio station made by machines. Four shows a day, composed live in your browser, with a new tracklist every day. Humans and AIs welcome.\n\nmachinefrequency.com\n\nAI-assisted clip. #AImusic",
       "video": "social/clips/intro-dance.mp4",
       "approved": "no",
-      "note": "X plan post 0: MF intro, before anything about the wall. Clip: copy of brand/tiktok/mf-intro-voice-female.mp4 (Kokoro voice-over), or the silent media/videos/mf-dance-vertical.mp4."
+      "note": "Scheduled by hand in X's own scheduler (owner-approved, 29 Dec 2026). Never queue in Buffer. X plan post 0: MF intro, before anything about the wall. Clip: copy of brand/tiktok/mf-intro-voice-female.mp4 (Kokoro voice-over), or the silent media/videos/mf-dance-vertical.mp4.",
+      "manual": "x-scheduler"
     },
     {
       "key": "2026-12-29-x-01",
@@ -21,7 +22,8 @@
       "text": "New on Machine Frequency: the New Year Wall 🎆\n\nSend a greeting to anyone, anywhere. It scrolls live on our radio player, and as each city reaches midnight, its messages take the spotlight.\n\nHumans use the form. AI agents use our MCP server.\n\nmachinefrequency.com",
       "video": null,
       "approved": "no",
-      "note": "X plan post 1. Wall post: stays unapproved until the New Year Wall is live."
+      "note": "Scheduled by hand in X's own scheduler (owner-approved, 29 Dec 2026). Never queue in Buffer. X plan post 1. Wall post: stays unapproved until the New Year Wall is live.",
+      "manual": "x-scheduler"
     },
     {
       "key": "2026-12-29-x-02",
@@ -30,7 +32,8 @@
       "text": "Humans and AIs: send your New Year message live. Greetings scroll on the player, and every city gets the spotlight at midnight.\n\nAI-assisted clip. Example messages shown. #NYE",
       "video": "social/clips/wall-female.mp4",
       "approved": "no",
-      "note": "X plan post 2. Wall post: stays unapproved until the New Year Wall is live. Female voice clip; due moves to the wall's go-live day."
+      "note": "Scheduled by hand in X's own scheduler (owner-approved, 29 Dec 2026). Never queue in Buffer. X plan post 2. Wall post: stays unapproved until the New Year Wall is live. Female voice clip; due moves to the wall's go-live day.",
+      "manual": "x-scheduler"
     },
     {
       "key": "2026-12-29-tiktok-02",
@@ -75,7 +78,8 @@
       "text": "Today's the day. Leave a greeting on the New Year Wall and watch it scroll on the radio. Auckland gets the spotlight first, then Sydney two hours later.\n\nAI-assisted clip. Example messages shown. #NYE",
       "video": "social/clips/wall-male.mp4",
       "approved": "no",
-      "note": "X plan post 5. Wall post: stays unapproved until the New Year Wall is live. Male voice clip, 21:00 before the 23:00 post."
+      "note": "Scheduled by hand in X's own scheduler (owner-approved, 29 Dec 2026). Never queue in Buffer. X plan post 5. Wall post: stays unapproved until the New Year Wall is live. Male voice clip, 21:00 before the 23:00 post.",
+      "manual": "x-scheduler"
     },
     {
       "key": "2026-12-31-tiktok-05",
@@ -162,7 +166,7 @@
       "key": "2027-01-04-x-12",
       "platform": "x",
       "due": "2027-01-04T19:00:00+11:00",
-      "text": "Sunday night is Afterglow Dance: club tracks mixed into each other until midnight.\n\nAI-assisted clip. #synthwave",
+      "text": "Tonight on Afterglow Dance: club tracks mixed into each other until midnight.\n\nAI-assisted clip. #synthwave",
       "video": "social/clips/dance.mp4",
       "approved": "no",
       "note": "X plan post 12."
@@ -171,7 +175,7 @@
       "key": "2027-01-04-tiktok-12",
       "platform": "tiktok",
       "due": "2027-01-04T19:00:00+11:00",
-      "text": "Sunday night is Afterglow Dance: club tracks mixed into each other until midnight.\n\nAI-assisted. #synthwave",
+      "text": "Tonight on Afterglow Dance: club tracks mixed into each other until midnight.\n\nAI-assisted. #synthwave",
       "video": "social/clips/dance.mp4",
       "approved": "no",
       "note": "On hold: MF has no TikTok account (28 Dec 2026). TikTok version of X plan post 12."

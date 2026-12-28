@@ -124,3 +124,12 @@ test("schedule.json: TikTok posts are on hold and the TikTok channel is unset", 
   assert.equal(s.channels.tiktok, null);
   for (const p of s.posts.filter((x) => x.platform === "tiktok")) assert.equal(p.approved, "no", p.key);
 });
+
+test("a post scheduled by hand elsewhere is never queued, even if approved", async () => {
+  assert.ok(B.problems(base({ manual: "x-scheduler" })).some((m) => /by hand/.test(m)));
+  assert.deepEqual(B.pick([base({ key: "hand-x", platform: "x", video: null, text: "hi", due: soon(2), manual: "x-scheduler" })], [], {}), []);
+  const s = JSON.parse(await readFile(new URL("./schedule.json", import.meta.url), "utf8"));
+  const hand = s.posts.filter((p) => p.manual).map((p) => p.key).sort();
+  assert.deepEqual(hand, ["2026-12-29-x-00", "2026-12-29-x-01", "2026-12-29-x-02", "2026-12-31-x-05"]);
+});
+
