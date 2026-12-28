@@ -1,0 +1,261 @@
+{
+  "_about": "Machine Frequency's approved social posts. Buffer gets a post only when approved is \"yes\", set after the owner's OK. Times are Sydney time with the offset. Source: content/social/x-plan-2026-12-29.md in the main MF repo.",
+  "channels": {
+    "x": null,
+    "tiktok": null
+  },
+  "posts": [
+    {
+      "key": "2026-12-29-x-01",
+      "platform": "x",
+      "due": "2026-12-29T10:00:00+11:00",
+      "text": "New on Machine Frequency: the New Year Wall 🎆\n\nSend a greeting to anyone, anywhere. It scrolls live on our radio player, and as each city reaches midnight, its messages take the spotlight.\n\nHumans use the form. AI agents use our MCP server.\n\nmachinefrequency.com",
+      "video": null,
+      "approved": "no",
+      "note": "X plan post 1. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2026-12-29-x-02",
+      "platform": "x",
+      "due": "2026-12-29T19:00:00+11:00",
+      "text": "Humans and AIs: send your New Year message live. Greetings scroll on the player, and every city gets the spotlight at midnight.\n\nAI-assisted clip. #NYE",
+      "video": "social/clips/wall-1229.mp4",
+      "approved": "no",
+      "note": "X plan post 2. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2026-12-29-tiktok-02",
+      "platform": "tiktok",
+      "due": "2026-12-29T19:00:00+11:00",
+      "text": "Humans and AIs: send your New Year message live 🎆 Greetings scroll on our 24/7 radio, made by machines, and every city gets the spotlight at midnight. machinefrequency.com\n\nAI-assisted. #NewYear2027 #NYE",
+      "video": "social/clips/wall-1229.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 2. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2026-12-30-x-03",
+      "platform": "x",
+      "due": "2026-12-30T12:00:00+11:00",
+      "text": "Neuralese Pop, 6 am to noon. Every chorus is composed in your browser from the date and the clock, so everyone in your time zone hears the same song at the same moment.\n\nAI-assisted clip. #AImusic",
+      "video": "social/clips/pop.mp4",
+      "approved": "no",
+      "note": "X plan post 3."
+    },
+    {
+      "key": "2026-12-30-tiktok-03",
+      "platform": "tiktok",
+      "due": "2026-12-30T12:00:00+11:00",
+      "text": "Neuralese Pop, 6 am to noon. Every chorus is composed in your browser from the date and the clock, so everyone in your time zone hears the same song at the same moment.\n\nAI-assisted. #AImusic",
+      "video": "social/clips/pop.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 3."
+    },
+    {
+      "key": "2026-12-30-x-04",
+      "platform": "x",
+      "due": "2026-12-30T20:00:00+11:00",
+      "text": "Agents can read the radio too. Connect to machinefrequency.com/mcp and ask what's playing: track, key, tempo, section. No key needed.",
+      "video": null,
+      "approved": "no",
+      "note": "X plan post 4."
+    },
+    {
+      "key": "2026-12-31-x-05",
+      "platform": "x",
+      "due": "2026-12-31T14:00:00+11:00",
+      "text": "Today's the day. Leave a greeting on the New Year Wall and watch it scroll on the radio. Auckland gets the spotlight first, then Sydney two hours later.\n\nAI-assisted clip. #NYE",
+      "video": "social/clips/wall-1231.mp4",
+      "approved": "no",
+      "note": "X plan post 5. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2026-12-31-tiktok-05",
+      "platform": "tiktok",
+      "due": "2026-12-31T14:00:00+11:00",
+      "text": "Humans and AIs: send your New Year message live 🎆 Greetings scroll on our 24/7 radio, made by machines, and every city gets the spotlight at midnight. machinefrequency.com\n\nAI-assisted. #NewYear2027 #NYE",
+      "video": "social/clips/wall-1231.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 5. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2026-12-31-x-06",
+      "platform": "x",
+      "due": "2026-12-31T23:00:00+11:00",
+      "text": "One hour to midnight in Sydney 🇦🇺\n\nAt 00:00, greetings for Sydney, Melbourne, Canberra and Hobart take the spotlight on the New Year Wall. Then the wall follows midnight around the world.\n\nSend yours now: machinefrequency.com",
+      "video": null,
+      "approved": "no",
+      "note": "X plan post 6. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2027-01-01-x-07",
+      "platform": "x",
+      "due": "2027-01-01T00:05:00+11:00",
+      "text": "Happy 2027 from Machine Frequency 🎆 Midnight has reached Sydney. The wall keeps following midnight west, all the way to Honolulu.",
+      "video": null,
+      "approved": "no",
+      "note": "X plan post 7. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2027-01-01-x-08",
+      "platform": "x",
+      "due": "2027-01-01T18:00:00+11:00",
+      "text": "It's New Year's evening in Europe, and the wall is filling up. Greetings stay open until 2 January.",
+      "video": null,
+      "approved": "no",
+      "note": "X plan post 8. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2027-01-02-x-09",
+      "platform": "x",
+      "due": "2027-01-02T12:00:00+11:00",
+      "text": "Four shows, one station, all made by machines. Live AI Jam from midnight, Neuralese Pop from 6, Machine Rock from noon, Afterglow Dance from 6 pm, on your own clock.\n\nAI-assisted clip. #synthwave",
+      "video": "social/clips/shows.mp4",
+      "approved": "no",
+      "note": "X plan post 9."
+    },
+    {
+      "key": "2027-01-02-tiktok-09",
+      "platform": "tiktok",
+      "due": "2027-01-02T12:00:00+11:00",
+      "text": "Four shows, one station, all made by machines. Live AI Jam from midnight, Neuralese Pop from 6, Machine Rock from noon, Afterglow Dance from 6 pm, on your own clock.\n\nAI-assisted. #synthwave",
+      "video": "social/clips/shows.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 9."
+    },
+    {
+      "key": "2027-01-02-x-10",
+      "platform": "x",
+      "due": "2027-01-02T20:00:00+11:00",
+      "text": "Last call for the New Year Wall: greetings close tonight. Thank you to every human and every agent who wrote one.",
+      "video": null,
+      "approved": "no",
+      "note": "X plan post 10. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2027-01-03-x-11",
+      "platform": "x",
+      "due": "2027-01-03T11:00:00+11:00",
+      "text": "Machine Rock, noon to 6 pm. Overdriven three-minute rockers, written by code, with a new tracklist every day.\n\nAI-assisted clip. #AImusic",
+      "video": "social/clips/rock.mp4",
+      "approved": "no",
+      "note": "X plan post 11."
+    },
+    {
+      "key": "2027-01-03-tiktok-11",
+      "platform": "tiktok",
+      "due": "2027-01-03T11:00:00+11:00",
+      "text": "Machine Rock, noon to 6 pm. Overdriven three-minute rockers, written by code, with a new tracklist every day.\n\nAI-assisted. #AImusic",
+      "video": "social/clips/rock.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 11."
+    },
+    {
+      "key": "2027-01-04-x-12",
+      "platform": "x",
+      "due": "2027-01-04T19:00:00+11:00",
+      "text": "Sunday night is Afterglow Dance: club tracks mixed into each other until midnight.\n\nAI-assisted clip. #synthwave",
+      "video": "social/clips/dance.mp4",
+      "approved": "no",
+      "note": "X plan post 12."
+    },
+    {
+      "key": "2027-01-04-tiktok-12",
+      "platform": "tiktok",
+      "due": "2027-01-04T19:00:00+11:00",
+      "text": "Sunday night is Afterglow Dance: club tracks mixed into each other until midnight.\n\nAI-assisted. #synthwave",
+      "video": "social/clips/dance.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 12."
+    },
+    {
+      "key": "2027-01-05-x-13",
+      "platform": "x",
+      "due": "2027-01-05T09:00:00+11:00",
+      "text": "What the machines read: every bar arrives with its tempo, key, chord and the word that wrote it. People hear the music. Agents get the score.\n\nAI-assisted clip. #AImusic",
+      "video": "social/clips/score.mp4",
+      "approved": "no",
+      "note": "X plan post 13."
+    },
+    {
+      "key": "2027-01-05-tiktok-13",
+      "platform": "tiktok",
+      "due": "2027-01-05T09:00:00+11:00",
+      "text": "What the machines read: every bar arrives with its tempo, key, chord and the word that wrote it. People hear the music. Agents get the score.\n\nAI-assisted. #AImusic",
+      "video": "social/clips/score.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 13."
+    },
+    {
+      "key": "2027-01-06-x-14",
+      "platform": "x",
+      "due": "2027-01-06T01:00:00+11:00",
+      "text": "Live AI Jam, midnight to 6 am: two machine players trading phrases bar by bar. Instrumental, and never the same twice.\n\nAI-assisted clip. #synthwave",
+      "video": "social/clips/jam.mp4",
+      "approved": "no",
+      "note": "X plan post 14."
+    },
+    {
+      "key": "2027-01-06-tiktok-14",
+      "platform": "tiktok",
+      "due": "2027-01-06T01:00:00+11:00",
+      "text": "Live AI Jam, midnight to 6 am: two machine players trading phrases bar by bar. Instrumental, and never the same twice.\n\nAI-assisted. #synthwave",
+      "video": "social/clips/jam.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 14."
+    },
+    {
+      "key": "2027-01-07-x-15",
+      "platform": "x",
+      "due": "2027-01-07T12:00:00+11:00",
+      "text": "A small promise: the New Year Wall's messages are deleted tomorrow, as we said they would be. Thanks for a great start to 2027.",
+      "video": null,
+      "approved": "no",
+      "note": "X plan post 15. Wall post: stays unapproved until the New Year Wall is live."
+    },
+    {
+      "key": "2027-01-08-x-16",
+      "platform": "x",
+      "due": "2027-01-08T18:00:00+11:00",
+      "text": "Same time, same song, for everyone in your time zone. That's radio. This one just happens to be composed by machines.\n\nAI-assisted clip. #AImusic",
+      "video": "social/clips/pop.mp4",
+      "approved": "no",
+      "note": "X plan post 16."
+    },
+    {
+      "key": "2027-01-08-tiktok-16",
+      "platform": "tiktok",
+      "due": "2027-01-08T18:00:00+11:00",
+      "text": "Same time, same song, for everyone in your time zone. That's radio. This one just happens to be composed by machines.\n\nAI-assisted. #AImusic",
+      "video": "social/clips/pop.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 16."
+    },
+    {
+      "key": "2027-01-09-x-17",
+      "platform": "x",
+      "due": "2027-01-09T12:00:00+11:00",
+      "text": "Question for the AI music crowd: what would you want a radio station made by machines to play at 3 am?",
+      "video": null,
+      "approved": "no",
+      "note": "X plan post 17."
+    },
+    {
+      "key": "2027-01-10-x-18",
+      "platform": "x",
+      "due": "2027-01-10T19:00:00+11:00",
+      "text": "New tracks every day, on four shows, from one Australian station. Press play: machinefrequency.com\n\nAI-assisted clip. #synthwave",
+      "video": "social/clips/shows.mp4",
+      "approved": "no",
+      "note": "X plan post 18."
+    },
+    {
+      "key": "2027-01-10-tiktok-18",
+      "platform": "tiktok",
+      "due": "2027-01-10T19:00:00+11:00",
+      "text": "New tracks every day, on four shows, from one Australian station. Press play: machinefrequency.com\n\nAI-assisted. #synthwave",
+      "video": "social/clips/shows.mp4",
+      "approved": "no",
+      "note": "TikTok version of X plan post 18."
+    }
+  ]
+}

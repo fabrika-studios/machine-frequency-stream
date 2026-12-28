@@ -1,0 +1,62 @@
+name: Social posts (Buffer)
+
+# Queues Machine Frequency's approved posts (social/schedule.json, approved: "yes") at Buffer for
+# @MachineFreq on X and MF's TikTok. Once a day it tops up the next 3 days, within the free plan's
+# 10 queued posts per channel; it never queues a key twice (social/posted.json).
+# Does nothing until the owner adds the BUFFER_API_KEY secret.
+on:
+  schedule:
+    - cron: "40 19 * * *" # 06:40 Sydney summer time
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "check, topup, schedule, status, cancel or list"
+        default: "check"
+        type: choice
+        options: [check, topup, schedule, status, cancel, list]
+      key:
+        description: "Post key (for schedule, status and cancel)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-buffer
+  cancel-in-progress: false
+
+jobs:
+  buffer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      CMD: ${{ inputs.command || 'topup' }}
+      KEY: ${{ inputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: node --test social/
+      - name: Buffer
+        if: env.BUFFER_API_KEY != ''
+        run: |
+          case "$CMD" in
+            schedule|status|cancel) [ -n "$KEY" ] || { echo "Give a key."; exit 1; }; node social/buffer.mjs "$CMD" "$KEY" ;;
+            *) node social/buffer.mjs "$CMD" ;;
+          esac
+      - name: No key yet
+        if: env.BUFFER_API_KEY == ''
+        run: echo "BUFFER_API_KEY isn't set in this repository's secrets yet, so nothing was sent to Buffer."
+      - name: Save the posted log
+        if: always() && env.BUFFER_API_KEY != ''
+        run: |
+          if ! git diff --quiet -- social/posted.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898285+github-actions[bot]@users.noreply.github.com"
+            git add social/posted.json
+            git commit -m "Social: posted log ($CMD ${KEY})"
+            git push
+          fi
