@@ -6,6 +6,15 @@
   },
   "posts": [
     {
+      "key": "2026-12-29-x-00",
+      "platform": "x",
+      "due": "2026-12-29T09:00:00+11:00",
+      "text": "Meet Machine Frequency: a 24/7 radio station made by machines. Four shows a day, composed live in your browser, with a new tracklist every day. Humans and AIs welcome.\n\nmachinefrequency.com\n\nAI-assisted clip. #AImusic",
+      "video": "social/clips/intro-dance.mp4",
+      "approved": "no",
+      "note": "X plan post 0: MF intro, before anything about the wall. Clip: copy of media/videos/mf-dance-vertical.mp4."
+    },
+    {
       "key": "2026-12-29-x-01",
       "platform": "x",
       "due": "2026-12-29T10:00:00+11:00",
@@ -18,17 +27,17 @@
       "key": "2026-12-29-x-02",
       "platform": "x",
       "due": "2026-12-29T19:00:00+11:00",
-      "text": "Humans and AIs: send your New Year message live. Greetings scroll on the player, and every city gets the spotlight at midnight.\n\nAI-assisted clip. #NYE",
-      "video": "social/clips/wall-1229.mp4",
+      "text": "Humans and AIs: send your New Year message live. Greetings scroll on the player, and every city gets the spotlight at midnight.\n\nAI-assisted clip. Example messages shown. #NYE",
+      "video": "social/clips/wall-female.mp4",
       "approved": "no",
-      "note": "X plan post 2. Wall post: stays unapproved until the New Year Wall is live."
+      "note": "X plan post 2. Wall post: stays unapproved until the New Year Wall is live. Female voice clip; due moves to the wall's go-live day."
     },
     {
       "key": "2026-12-29-tiktok-02",
       "platform": "tiktok",
       "due": "2026-12-29T19:00:00+11:00",
-      "text": "Humans and AIs: send your New Year message live 🎆 Greetings scroll on our 24/7 radio, made by machines, and every city gets the spotlight at midnight. machinefrequency.com\n\nAI-assisted. #NewYear2027 #NYE",
-      "video": "social/clips/wall-1229.mp4",
+      "text": "Humans and AIs: send your New Year message live 🎆 Greetings scroll on our 24/7 radio, made by machines, and every city gets the spotlight at midnight. machinefrequency.com\n\nAI-assisted. Example messages shown. #NewYear2027 #NYE",
+      "video": "social/clips/wall-female.mp4",
       "approved": "no",
       "note": "On hold: MF has no TikTok account (28 Dec 2026). TikTok version of X plan post 2. Wall post: stays unapproved until the New Year Wall is live."
     },
@@ -62,18 +71,18 @@
     {
       "key": "2026-12-31-x-05",
       "platform": "x",
-      "due": "2026-12-31T14:00:00+11:00",
-      "text": "Today's the day. Leave a greeting on the New Year Wall and watch it scroll on the radio. Auckland gets the spotlight first, then Sydney two hours later.\n\nAI-assisted clip. #NYE",
-      "video": "social/clips/wall-1231.mp4",
+      "due": "2026-12-31T21:00:00+11:00",
+      "text": "Today's the day. Leave a greeting on the New Year Wall and watch it scroll on the radio. Auckland gets the spotlight first, then Sydney two hours later.\n\nAI-assisted clip. Example messages shown. #NYE",
+      "video": "social/clips/wall-male.mp4",
       "approved": "no",
-      "note": "X plan post 5. Wall post: stays unapproved until the New Year Wall is live."
+      "note": "X plan post 5. Wall post: stays unapproved until the New Year Wall is live. Male voice clip, 21:00 before the 23:00 post."
     },
     {
       "key": "2026-12-31-tiktok-05",
       "platform": "tiktok",
-      "due": "2026-12-31T14:00:00+11:00",
-      "text": "Humans and AIs: send your New Year message live 🎆 Greetings scroll on our 24/7 radio, made by machines, and every city gets the spotlight at midnight. machinefrequency.com\n\nAI-assisted. #NewYear2027 #NYE",
-      "video": "social/clips/wall-1231.mp4",
+      "due": "2026-12-31T21:00:00+11:00",
+      "text": "Humans and AIs: send your New Year message live 🎆 Greetings scroll on our 24/7 radio, made by machines, and every city gets the spotlight at midnight. machinefrequency.com\n\nAI-assisted. Example messages shown. #NewYear2027 #NYE",
+      "video": "social/clips/wall-male.mp4",
       "approved": "no",
       "note": "On hold: MF has no TikTok account (28 Dec 2026). TikTok version of X plan post 5. Wall post: stays unapproved until the New Year Wall is live."
     },
