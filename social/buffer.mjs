@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Machine Frequency's social posts through Buffer: @MachineFreq on X and MF's TikTok.
+// Machine Frequency's social posts through Buffer: @MachineFreq on X. TikTok support is kept but on hold
+// (MF has no TikTok account yet, 28 Dec 2026): its posts stay unapproved and its channel unset.
 // Posts come only from social/schedule.json, and only those marked approved: "yes" by the owner.
 // Nothing here is automatic beyond queueing those approved posts at Buffer a few days ahead.
 //
@@ -163,16 +164,18 @@ export async function queue(k) {
 
 export async function topup(days = 3) {
   const s = await schedule(), rows = await ledger();
-  const queued = {};
+  const queued = {}, skipped = [];
   for (const pl of ["x", "tiktok"]) {
-    if (!s.channels?.[pl]) { queued[pl] = FREE_QUEUE; continue; } // channel not set up yet: queue nothing for it
-    queued[pl] = (await queuedCount(pl)).length;
+    // A channel that isn't set in schedule.json, or isn't connected in Buffer, is skipped, not an error.
+    if (!s.channels?.[pl]) { queued[pl] = FREE_QUEUE; skipped.push(`${pl}: no channel set`); continue; }
+    try { queued[pl] = (await queuedCount(pl)).length; }
+    catch (e) { queued[pl] = FREE_QUEUE; skipped.push(`${pl}: ${e.message}`); }
   }
   const done = [], failed = [];
   for (const p of pick(s.posts, rows, queued, Date.now(), days)) {
     try { await queue(p.key); done.push(p.key); } catch (e) { failed.push(`${p.key}: ${e.message}`); }
   }
-  return { done, failed, queued };
+  return { done, failed, queued, skipped };
 }
 
 export async function status(k) {
@@ -204,7 +207,8 @@ if (main) try {
     for (const pl of ["x", "tiktok"]) console.log(`schedule.json ${pl}: ${s.channels?.[pl] || "(not set: copy the name from above)"}`);
   } else if (cmd === "topup") {
     const r = await topup(arg ? +arg : 3);
-    console.log(`Queued at Buffer before: X ${r.queued.x}, TikTok ${r.queued.tiktok} (limit ${FREE_QUEUE} each).`);
+    for (const k of r.skipped) console.log(`skipped ${k}`);
+    console.log(`Queued at Buffer before: X ${r.queued.x}, TikTok ${r.queued.tiktok} (limit ${FREE_QUEUE} each; a skipped channel shows the limit).`);
     for (const k of r.done) console.log(`✔ queued ${k}`);
     for (const f of r.failed) console.error(`✖ ${f}`);
     if (!r.done.length && !r.failed.length) console.log("Nothing to queue: no approved posts due in the window.");

@@ -1,6 +1,6 @@
 # Social posts through Buffer
 
-Machine Frequency's posts for @MachineFreq on X and MF's TikTok, queued at Buffer by `social/buffer.mjs`.
+Machine Frequency's posts for @MachineFreq on X, queued at Buffer by `social/buffer.mjs`. TikTok support is kept but on hold: MF has no TikTok account yet, so its posts stay unapproved, `channels.tiktok` stays empty, and topup skips it without failing.
 
 - **`schedule.json`** holds the posts: key, platform (`x` or `tiktok`), time with its Sydney offset, text, clip and `approved`.
   - A post goes to Buffer only when `approved` is `"yes"`, which is set after the owner's OK.

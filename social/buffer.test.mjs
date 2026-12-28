@@ -103,3 +103,24 @@ test("queue: never twice, flagged TikTok, cancel before it is sent", async () =>
   channels = [channels[0], { ...channels[0], id: "dup" }];
   await assert.rejects(B.queue("x-one"), /should have one/);
 });
+
+test("topup: X only; a TikTok channel that is unset or not connected is skipped, not a failure", async () => {
+  created = [];
+  channels = [{ id: "chx", name: "MachineFreq", service: "twitter", isDisconnected: false }];
+  const posts = [base({ key: "tu-x", platform: "x", video: null, text: "Text only." }), base({ key: "tu-tt", video: path.join(dir, "v.mp4") })];
+  await writeFile(process.env.MF_SCHEDULE, JSON.stringify({ channels: { x: "MachineFreq", tiktok: null }, posts }));
+  let r = await B.topup();
+  assert.deepEqual(r.done, ["tu-x"]); assert.deepEqual(r.failed, []);
+  assert.match(r.skipped.join(), /tiktok: no channel set/);
+  assert.equal(created.length, 1); assert.equal(created[0].channelId, "chx");
+  await writeFile(process.env.MF_SCHEDULE, JSON.stringify({ channels: { x: "MachineFreq", tiktok: "machinefrequency" }, posts }));
+  r = await B.topup();
+  assert.deepEqual(r.done, []); assert.deepEqual(r.failed, [], "tu-x is never queued twice, and TikTok isn't tried");
+  assert.match(r.skipped.join(), /tiktok: Buffer has 0 tiktok channels/);
+});
+
+test("schedule.json: TikTok posts are on hold and the TikTok channel is unset", async () => {
+  const s = JSON.parse(await readFile(new URL("./schedule.json", import.meta.url), "utf8"));
+  assert.equal(s.channels.tiktok, null);
+  for (const p of s.posts.filter((x) => x.platform === "tiktok")) assert.equal(p.approved, "no", p.key);
+});

@@ -1,7 +1,7 @@
 name: Social posts (Buffer)
 
 # Queues Machine Frequency's approved posts (social/schedule.json, approved: "yes") at Buffer for
-# @MachineFreq on X and MF's TikTok. Once a day it tops up the next 3 days, within the free plan's
+# @MachineFreq on X (TikTok on hold). Once a day it tops up the next 3 days, within the free plan's
 # 10 queued posts per channel; it never queues a key twice (social/posted.json).
 # Does nothing until the owner adds the BUFFER_API_KEY secret.
 on:
