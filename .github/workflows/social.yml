@@ -1,0 +1,55 @@
+name: Social post
+
+# Manual only. Schedules one approved video post on Machine Frequency's X channel through Buffer.
+# The video and text wait in a draft release (not public) until the post goes out.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check (read-only) or schedule"
+        type: choice
+        options: [check, schedule]
+        default: check
+      release:
+        description: "Tag of the draft release holding the video and post.txt"
+        default: ""
+      due:
+        description: "When to post, UTC, e.g. 2026-12-29T22:00:00Z"
+        default: ""
+
+permissions:
+  contents: write # draft releases can only be read with write access
+
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ inputs.mode }}
+      RELEASE: ${{ inputs.release }}
+      DUE: ${{ inputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the Buffer channel
+        if: inputs.mode == 'check'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node tools/social/buffer.mjs check
+      - name: Fetch the draft
+        if: inputs.mode == 'schedule'
+        run: gh release download "$RELEASE" --dir out && ls -l out
+      - name: Schedule the post
+        if: inputs.mode == 'schedule'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node tools/social/buffer.mjs schedule out/*.mp4 out/post.txt "$DUE"
